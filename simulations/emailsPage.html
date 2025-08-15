@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon"  type="image/x-icon" href="../images/logoBG.png">
+    <title>امانك - Phishing Emails</title>
+    
+    <link rel="stylesheet" href="../css/root.css">
+    <link rel="stylesheet" href="../css/globalNav.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="./css/simulationsStyle.css">
+</head>
+<body>
+    
+    <header id="navigation">
+        <nav class="navbar">
+            <h1><a href="../index.html">امانك</a></h1>
+
+            <ul>
+                <li><a href="./index.html">الصفحة الرئيسية</a></li>
+                <li><a href="./aboutPage.html">من نحن</a></li>
+                <li><a href="./servicePage.html">توعية أمنية</a></li>
+                <li><a href="./simulationPage.html">محاكاة</a></li>
+            </ul>
+
+            <ul>
+                <li class="moon-btn"><a id="moon-btn"><i class="fa-solid fa-moon"></i></a></li>
+                <li class="sun-btn"><a id="sun-btn"><i class="fa-solid fa-sun"></i></a></li>
+            </ul>
+        </nav>
+
+        <nav id="sidenav" class="sidenav">
+            <h1><a href="../index.html">امانك</a></h1>
+
+            <ul id="tab-list" class="tab-list">
+                <li><button id="nav-close" class="nav-close"><i class="fa-solid fa-x"></i></button></li>
+                <li><a href="./index.html">الصفحة الرئيسية</a></li>
+                <li><a href="./aboutPage.html">من نحن</a></li>
+                <li><a href="./servicePage.html">توعية أمنية</a></li>
+                <li><a href="./simulationPage.html">محاكاة</a></li>
+                <li><a class="moon-btn"><i class="fa-solid fa-moon"></i>Dark Mode</a></li>
+                <li><a class="sun-btn"><i class="fa-solid fa-sun"></i>Light Mode</a></li>
+            </ul>
+
+            <button id="nav-btn" class="nav-btn"><i class="fa-solid fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <section id="main-section">
+        <h1>Phishing Emails</h1>
+
+        <section>
+        <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <i class="fas fa-shield-alt" style="color: rgb(0, 2, 4); margin-bottom: 20px; font-size: 80px;"></i>
+            <h1><i class="fas fa-bullseye" style="color: red;"></i> كاشف الإيميلات المزيفة</h1>
+            <p>تعلم كيفية اكتشاف إيميلات الـ phishing والحماية من الاحتيال الإلكتروني</p>
+            <ul class="features">
+                <li><i class="fas fa-dot-circle"></i> ستظهر لك إيميلات مختلفة</li>
+                <li><i class="fas fa-dot-circle"></i> حدد إذا كانت حقيقية أم مزيفة</li>
+                <li><i class="fas fa-dot-circle"></i> تعلم من الأخطاء الشائعة</li>
+                <li><i class="fas fa-dot-circle"></i> احصل على نصائح الحماية</li>
+            </ul>
+            <button class="start-btn" onclick="startGame()"><i class="fas fa-rocket"></i> ابدأ التحدي</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="hidden">
+            <!-- Header -->
+            <div class="header">
+                <div class="title">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: #ffc107;"></i>
+                    <h1>كاشف الإيميلات المزيفة</h1>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #28a745;" id="scoreDisplay">0</div>
+                        <div class="stat-label">صحيح</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #17a2b8;" id="attemptsDisplay">0</div>
+                        <div class="stat-label">المحاولات</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ffc107;" id="percentageDisplay">0%</div>
+                        <div class="stat-label">النسبة</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Display -->
+            <div id="emailContainer" class="email-container">
+                <div class="email-header">
+                    <div class="email-from">
+                        <i class="fas fa-envelope icon"></i>
+                        من: <span id="emailFrom"></span>
+                    </div>
+                    <div class="email-subject" id="emailSubject"></div>
+                </div>
+                <div class="email-body" id="emailBody"></div>
+                
+                <!-- Actions -->
+                <div id="actionsSection" class="actions">
+                    <div class="question">هل هذا الإيميل حقيقي أم مزيف؟</div>
+                    <div class="btn-group">
+                        <button class="btn btn-real" onclick="handleAnswer(false)">
+                            <i class="fas fa-check-circle"></i> حقيقي
+                        </button>
+                        <button class="btn btn-fake" onclick="handleAnswer(true)">
+                            <i class="fas fa-exclamation-triangle"></i> مزيف
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div id="resultSection" class="result hidden">
+                    <div class="result-title" id="resultTitle"></div>
+                    <div class="result-info" id="resultInfo"></div>
+                    
+                    <div class="control-buttons">
+                        <button class="btn btn-secondary" onclick="toggleExplanation()">
+                            <i class="fas fa-eye"></i> <span id="explanationToggle">عرض التفسير</span>
+                        </button>
+                        <button class="btn btn-primary" onclick="nextEmail()">
+                            <i class="fas fa-sync-alt"></i> إيميل جديد
+                        </button>
+                    </div>
+
+                    <!-- Explanation -->
+                    <div id="explanationSection" class="explanation hidden">
+                        <h4><i class="fas fa-search"></i> التفسير:</h4>
+                        <p id="explanationText"></p>
+                        <div id="redFlagsSection" class="red-flags hidden">
+                            <h5><i class="fas fa-flag"></i> العلامات المشبوهة:</h5>
+                            <ul id="redFlagsList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="tips">
+                <h3><i class="fas fa-trophy"></i> نصائح للحماية من الـ Phishing:</h3>
+                <div class="tips-grid">
+                    <div>
+                        <p><i class="fas fa-search"></i> تحقق من النطاق (Domain) بعناية</p>
+                        <p><i class="fas fa-exclamation-triangle"></i> احذر من الرسائل العاجلة المخيفة</p>
+                        <p><i class="fas fa-link"></i> لا تضغط على روابط مشبوهة</p>
+                    </div>
+                    <div>
+                        <p><i class="fas fa-credit-card"></i> لا تشارك معلومات حساسة عبر الإيميل</p>
+                        <p><i class="fas fa-mobile-alt"></i> تحقق مباشرة من الموقع الرسمي</p>
+                        <p><i class="fas fa-shield-alt"></i> استخدم برامج مكافحة الفيروسات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        </section>
+        
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © ۲۰۲٥ - امانك</p>
+    </footer>
+
+</body>
+<script src="../js/all.min.js"></script>
+<script src="../js/navScript.js"></script>
+<script src="./js/emailsPage.js"></script>
+</html>

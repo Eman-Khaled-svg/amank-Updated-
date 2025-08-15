@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon"  type="image/x-icon" href="../images/logoBG.png">
+    <title>امانك - Phishing Emails</title>
+    
+    <link rel="stylesheet" href="../css/root.css">
+    <link rel="stylesheet" href="../css/globalNav.css">
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="./css/servicesStyle.css">
+</head>
+<body>
+    
+    <header id="navigation">
+        <nav class="navbar">
+            <h1><a href="../index.html">امانك</a></h1>
+
+            <ul>
+                <li><a href="./index.html">الصفحة الرئيسية</a></li>
+                <li><a href="./aboutPage.html">من نحن</a></li>
+                <li><a href="./servicePage.html">توعية أمنية</a></li>
+                <li><a href="./simulationPage.html">محاكاة</a></li>
+            </ul>
+
+            <ul>
+                <li class="moon-btn"><a id="moon-btn"><i class="fa-solid fa-moon"></i></a></li>
+                <li class="sun-btn"><a id="sun-btn"><i class="fa-solid fa-sun"></i></a></li>
+            </ul>
+        </nav>
+
+        <nav id="sidenav" class="sidenav">
+            <h1><a href="../index.html">امانك</a></h1>
+
+            <ul id="tab-list" class="tab-list">
+                <li><button id="nav-close" class="nav-close"><i class="fa-solid fa-x"></i></button></li>
+                <li><a href="./index.html">الصفحة الرئيسية</a></li>
+                <li><a href="./aboutPage.html">من نحن</a></li>
+                <li><a href="./servicePage.html">توعية أمنية</a></li>
+                <li><a href="./simulationPage.html">محاكاة</a></li>
+                <li><a class="moon-btn"><i class="fa-solid fa-moon"></i>Dark Mode</a></li>
+                <li><a class="sun-btn"><i class="fa-solid fa-sun"></i>Light Mode</a></li>
+            </ul>
+
+            <button id="nav-btn" class="nav-btn"><i class="fa-solid fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <section id="main-section">
+        <h1>Phishing Emails</h1>
+
+        <section>
+            <h1 class="title">التصيد عبر الايميل</h1>
+            <p class="desc">ايميل مزيف بيقلد بنك او شركة مشهورة ، فيه رابط لموقع مزيف</p>
+        </section>
+
+        <section>
+            <h1 class="title">أمثلة شائعة</h1>
+            <!-- <p class="desc"><h4>مثال1: رسالة امازون مزيفة </h4> -->
+            <div class="example-box">
+                <div class="example-header">
+                <h4>مثال : رساله امازون المزيفة</h4>
+                </div>
+                <div class="image-container">
+                    <img src="../images/WhatsApp Image 2025-08-12 at 5.09.51 PM (1).jpeg" alt="">
+                </div>
+                <div class="example-email">
+                    <div class="email-content">
+                        <strong>Form:</strong> amazon-security@bit-email.com <br>
+                        <strong>Subject:</strong> Your Account Has Been Suspended <br><br>
+                        Dear Customer, <br><br>
+                        You make a report about suspicious activity on your account. <br>
+                        Click here to verify: <span class="fake-link">bit.ly/2XCDM3D</span> <br><br>
+                        We will contact you directly if you don't respond in 24 hours.<br><br>
+                        Amazon Security Team
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <h3>🔍 تحليل الرسالة:</h3>
+                
+                <div iv class="analysis-points">
+                    <ul>
+                        <li><strong>الرابط مشبوه:</strong> bit.ly/2XCDM3D (مختصر وغير رسمي)</li>
+                        <li><strong>أخطاء لغوية:</strong> "You make a report" صياغة غير طبيعية</li>
+                        <li><strong>ضغط نفسي:</strong> "contact you directly" لخلق شعور بالاستعجال</li>
+                        <li><strong>تصميم مقلد:</strong> محاولة تقليد شكل رسائل أمازون الرسمية</li>
+                        <li><strong>طلب معلومات شخصية:</strong> محاولة الحصول على بيانات الحساب</li>
+                    </ul>
+                </div>
+            </div>
+            </section>
+            <section>
+            <div class="protection-tips">
+                <h3><i class="fas fa-shield-alt" style="color:#577fdc;"></i> كيفية التعرف على الرسالة المزيفة:</h3>
+                <ul>
+                    <li><i class="fas fa-search" style="color:#2196f3;"></i> تحقق دائماً من عنوان المرسل</li>
+                    <li><i class="fas fa-ban" style="color:#f44336;"></i> لا تضغط على الروابط المشبوهة</li>
+                    <li><i class="fas fa-phone-alt" style="color:#4caf50;"></i>  اتصل بالشركة مباشرة للتأكد</li>
+                    <li><i class="fas fa-lock" style="color:#9c27b0;"></i> لا تشارك معلوماتك الشخصية</li>
+                    <li><i class="fas fa-bolt" style="color:#ff5722;"></i> احذر من الرسائل العاجلة</li>
+                </ul>
+                <p style="margin-top: 10px; font-style: italic;">
+                    أمازون لا ترسل روابط مختصرة، وتستخدم دائماً عنوان البريد الإلكتروني الرسمي @amazon.com
+                </p>
+            </div>
+        </section>
+       
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © ۲۰۲٥ - امانك</p>
+    </footer>
+
+</body>
+<script src="../js/all.min.js"></script>
+<script src="../js/navScript.js"></script>
+</html>

@@ -1,0 +1,150 @@
+/* Main Section */
+
+#main-section{
+    display: grid;
+    grid-template-columns: repeat(2, 45%);
+    justify-content: center;
+    align-items: center;
+    text-align: right;
+}
+
+
+#main-section .text-box{
+    font-size: 20px;
+}
+#main-section .text-box h1{
+    font-size: 50px;
+    margin-bottom: 25px;
+}
+#main-section .text-box p{
+    line-height: 1.5;
+    word-spacing: 1mm;
+}
+
+
+#main-section .img-box{
+    cursor: pointer;
+}
+#main-section .img-box .img{
+    position: relative;
+}
+#main-section .img-box img{
+    width: 100%;
+    transition: 500ms ease-in-out;
+}
+#main-section .img-box img:last-child{
+    width: 75%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+#main-section .img-box:hover .img img:first-child{
+    transform: translateX(10px);
+}
+#main-section .img-box:hover .img img:last-child{
+    transform: translateX(-10px);
+    transform: translateY(10px);
+}
+
+/* Tab Details Section */
+
+.tab-details{
+    background-color: var(--mainShade);
+    color: var(--mainShade2);
+    text-align: center;
+    padding: 50px;
+}
+.tab-details section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row-reverse;
+    padding: 50px 0;
+    margin-bottom: 50px;
+    font-size: 25px;
+    border-bottom: 1px solid var(--mainShade2);
+    border-radius: 10px;
+}
+.tab-details section.simulation{
+    flex-direction: row;
+}
+
+.tab-details section .title{
+    width: 40%;
+}
+.tab-details section .desc{
+    line-height: 1.5;
+    width: 60%;
+}
+
+/* Footer Section */
+
+footer{
+    background-color: var(--mainShade3);
+    text-align: center;
+    padding: 25px;
+    font-size: 25px;
+}
+
+
+
+@media (max-width: 1000px) {
+    /* Main Section */
+    #main-section{
+        position: relative;
+        grid-template-columns: repeat(1, 90%);
+        padding-bottom: 50px;
+    }
+    #main-section .img-box{
+        width: 70%;
+        justify-self: center;
+    }
+
+    /* Tab Details Section */
+
+    .tab-details section{
+        flex-direction: column;
+    }
+    .tab-details section.simulation{
+        flex-direction: column;
+    }
+
+    .tab-details section .title{
+        width: 80%;
+        margin-bottom: 25px;
+    }
+    .tab-details section .desc{
+        width: 80%;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Main Section */
+    #main-section{
+        padding: 50px;
+    }
+    .text-box h1{
+        font-size:10px;
+    }
+    .text-box p{
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    /* Tab Details Section */
+    .tab-details section .title{
+        width: 90%;
+    }
+    .tab-details section .desc{
+        width: 90%;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    /* Footer Section */
+
+    footer{
+        font-size: 15px;
+    }
+}

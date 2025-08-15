@@ -1,0 +1,92 @@
+/* Main Section */
+
+#main-section{
+    text-align: right;
+    padding: 150px 100px;
+}
+
+
+#main-section section{
+    position: relative;
+    font-size: 30px;
+    padding: 0 50px;
+    margin-bottom: 75px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 250ms ease-in-out;
+}
+#main-section section:hover{
+    transform: scale(1.02);
+    border: 1px solid var(--mainShade);
+    border-bottom: none;
+}
+
+#main-section section::after{
+    position: absolute;
+    content: "";
+    background: linear-gradient(to right, var(--mainShade2), var(--mainShade));
+    border-radius: 5px;
+    width: 20%;
+    height: 5px;
+    bottom: -25px;
+    right: 0;
+    transition: 500ms ease-in-out;
+}
+#main-section section:hover::after{
+    background: linear-gradient(to right, var(--mainShade), var(--mainShade2));
+    width: 50%;
+}
+
+#main-section section .title{
+    font-size: 50px;
+    margin-bottom: 25px;
+}
+
+#main-section section .desc{
+    line-height: 1.5;
+    word-spacing: 1mm;
+}
+
+/* Footer Section */
+
+footer{
+    background-color: var(--mainShade3);
+    text-align: center;
+    padding: 25px;
+    font-size: 25px;
+}
+
+
+@media (max-width: 600px) {
+    /* Main Section */
+
+    #main-section{
+        padding: 100px 9px;
+    }
+
+    #main-section section{
+        font-size: 20px;
+    }
+
+    #main-section section::after{
+        width: 50%;
+    }
+    #main-section section:hover::after{
+        width: 100%;
+    }
+
+    #main-section section .title{
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+    #main p{
+        width:120%;
+        font-size: 15px;
+    }
+
+    /* Footer Section */
+
+    footer{
+        font-size: 15px;
+    }
+}

@@ -1,0 +1,31 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+    color: inherit;
+    border: none;
+}
+
+body{
+    background-color: var(--mainShade2);
+    color: var(--mainShade);
+    font-family: 'Calibri';
+    overflow-x: hidden;
+}
+
+:root{
+    --mainAdd: #EAF7FF;
+    --main: #A3D5FF;
+    --mainShade: #5CAEFF;
+    --mainShade2: #2C3E50;
+    --mainShade3: #16232f;
+
+    --mainAdd: #2C3E50;
+    --main: #A3D5FF;
+    --mainShade: #5CAEFF;
+    --mainShade2: #EAF7FF;
+    --mainShade3: #16232f;
+
+    --shade: #2C2C2C;
+}
